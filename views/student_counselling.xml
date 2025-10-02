@@ -1,0 +1,53 @@
+<odoo>
+
+    <record id="view_student_counselling_tree" model="ir.ui.view">
+        <field name="name">student.counselling.tree</field>
+        <field name="model">student.counselling</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_name"/>
+                <field name="counselling_schedule_date"/>
+                <field name="counselling_by"/>
+                <field name="counselling_type"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_student_counselling_form" model="ir.ui.view">
+        <field name="name">student.counselling.form</field>
+        <field name="model">student.counselling</field>
+        <field name="arch" type="xml">
+            <form string="Student Counselling">
+                <header>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="new,scheduled,done,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="student_name"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                    </group>
+                    <group string="Counselling Details">
+                        <field name="counselling_schedule_date"/>
+                        <field name="counselling_by"/>
+                        <field name="counselling_type"/>
+                        <field name="remarks"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_student_counselling" model="ir.actions.act_window">
+        <field name="name">Student Counselling</field>
+        <field name="res_model">student.counselling</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_student_counselling" name="Counselling" parent="menu_student_root"/>
+    <menuitem id="menu_student_counselling_action" name="Manage Counselling"
+              parent="menu_student_counselling" action="action_student_counselling"/>
+</odoo>

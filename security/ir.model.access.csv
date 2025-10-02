@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_application,access_student_application,model_student_application,,1,1,1,1
+access_student_counselling,access_student_counselling,model_student_counselling,,1,1,1,1

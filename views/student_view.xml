@@ -1,0 +1,90 @@
+<odoo>
+    <record id="view_student_application_form" model="ir.ui.view">
+        <field name="name">student.application.form</field>
+        <field name="model">student.application</field>
+        <field name="arch" type="xml">
+            <form string="Student Application">
+                <header>
+                    <button name="action_open_counselling" type="object" string="Schedule Counselling"
+                            class="btn-primary"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="new,counselling,applied,offer_received,visa,enrolled"/>
+                </header>
+                <sheet>
+                    <group>
+
+                        <group string="Personal Information">
+                            <field name="name"/>
+                            <field name="dob"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+
+
+                        <group string="Address" class="o_address_form">
+                            <span class="o_form_label o_td_label o_address_type">
+                                <span>Address</span>
+                            </span>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street"/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" class="o_address_state"
+                                       placeholder="State"
+                                       options="{'no_open': True, 'no_quick_create': True}"
+                                       domain="[('country_id','=',country_id)]"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                <div name="partner_address_country" class="d-flex justify-content-between">
+                                    <field name="country_id" placeholder="Country" class="o_address_country"
+                                           options="{'no_open': True, 'no_create': True}"/>
+                                </div>
+                            </div>
+                        </group>
+
+
+                        <group string="Education &amp; Course">
+                            <field name="education_stream"/>
+                            <field name="education_level"/>
+                            <field name="preferred_country"/>
+                            <field name="english_test"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_student_application_tree" model="ir.ui.view">
+        <field name="name">student.application.tree</field>
+        <field name="model">student.application</field>
+        <field name="arch" type="xml">
+            <list string="Student Applications">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="city"/>
+                <field name="country_id"/>
+                <!--                <field name="preferred_course_id"/>-->
+                <field name="english_test"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_student_root" name="Student Consulting"/>
+    <menuitem id="menu_student_applications" name="Applications" parent="menu_student_root"/>
+    <menuitem id="menu_courses" name="Courses" parent="menu_student_root"/>
+
+
+    <record id="action_student_application" model="ir.actions.act_window">
+        <field name="name">Student Applications</field>
+        <field name="res_model">student.application</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="menu_student_application_action" name="Manage Applications"
+              parent="menu_student_applications" action="action_student_application"/>
+
+</odoo>
